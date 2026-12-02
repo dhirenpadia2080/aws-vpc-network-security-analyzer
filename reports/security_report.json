@@ -1,0 +1,186 @@
+{
+    "project": "AWS VPC Network Security & Exposure Analyzer",
+    "generated_at": "2026-12-02T11:58:47.145053+00:00",
+    "region": "ap-south-1",
+    "vpc": {
+        "name": "CloudSecurity-Lab-VPC",
+        "vpc_id": "vpc-0f4a15aa1a5f0ddde",
+        "cidr": "10.0.0.0/16",
+        "state": "available"
+    },
+    "inventory": {
+        "subnets": 2,
+        "route_tables": 3,
+        "security_groups": 3,
+        "network_acls": 3,
+        "internet_gateways": 1
+    },
+    "risk_summary": {
+        "CRITICAL": 0,
+        "HIGH": 2,
+        "MEDIUM": 9,
+        "LOW": 0
+    },
+    "total_findings": 11,
+    "subnets": [
+        {
+            "subnet_name": "CloudSecurity-Private-Subnet",
+            "subnet_id": "subnet-07598b985d7e4c746",
+            "cidr": "10.0.2.0/24",
+            "route_table_id": "rtb-0c75d29ec3e3cf476",
+            "public_subnet": false,
+            "auto_public_ip": false
+        },
+        {
+            "subnet_name": "CloudSecurity-Public-Subnet",
+            "subnet_id": "subnet-01a60149257ae0ac9",
+            "cidr": "10.0.1.0/24",
+            "route_table_id": "rtb-054d3e33933d87a01",
+            "public_subnet": true,
+            "auto_public_ip": true
+        }
+    ],
+    "findings": [
+        {
+            "severity": "MEDIUM",
+            "issue": "Public web service access",
+            "resource": "CloudSecurity-Public-SG",
+            "resource_id": "sg-030eb16c10e036340",
+            "recommendation": "Confirm the web service is intended to be public. Use HTTPS, application protections, and monitoring.",
+            "port": "80-80",
+            "source": "0.0.0.0/0"
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Public web service access",
+            "resource": "CloudSecurity-Public-SG",
+            "resource_id": "sg-030eb16c10e036340",
+            "recommendation": "Confirm the web service is intended to be public. Use application protections and monitoring.",
+            "port": "443-443",
+            "source": "0.0.0.0/0"
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Public outbound web traffic allowed",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Confirm public web access is required and review the associated application and firewall controls.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Outbound",
+            "rule_number": 100,
+            "protocol": "6",
+            "port_range": {
+                "From": 80,
+                "To": 80
+            }
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Public outbound web traffic allowed",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Confirm public web access is required and review the associated application and firewall controls.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Outbound",
+            "rule_number": 110,
+            "protocol": "6",
+            "port_range": {
+                "From": 443,
+                "To": 443
+            }
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Broad public outbound ephemeral TCP range",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Review whether this entire port range is necessary. Restrict it to the traffic required. Network ACLs are stateless, so return traffic must also be considered.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Outbound",
+            "rule_number": 120,
+            "protocol": "6",
+            "port_range": {
+                "From": 1024,
+                "To": 65535
+            }
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Public inbound web traffic allowed",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Confirm public web access is required and review the associated application and firewall controls.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Inbound",
+            "rule_number": 100,
+            "protocol": "6",
+            "port_range": {
+                "From": 80,
+                "To": 80
+            }
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Public inbound web traffic allowed",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Confirm public web access is required and review the associated application and firewall controls.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Inbound",
+            "rule_number": 110,
+            "protocol": "6",
+            "port_range": {
+                "From": 443,
+                "To": 443
+            }
+        },
+        {
+            "severity": "HIGH",
+            "issue": "Broad public inbound ephemeral TCP range",
+            "resource": "CloudSecurity-Public-NACL",
+            "resource_id": "acl-00c4f7f824e0fe750",
+            "recommendation": "Review whether this entire port range is necessary. Restrict it to the traffic required. Network ACLs are stateless, so return traffic must also be considered.",
+            "network_range": "0.0.0.0/0",
+            "direction": "Inbound",
+            "rule_number": 120,
+            "protocol": "6",
+            "port_range": {
+                "From": 1024,
+                "To": 65535
+            }
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Subnet has an active default route to an Internet Gateway",
+            "resource": "CloudSecurity-Public-Subnet",
+            "resource_id": "subnet-01a60149257ae0ac9",
+            "recommendation": "Confirm this subnet is intended to be public. Review attached Security Groups, Network ACLs, and public IP assignment.",
+            "route_table_id": "rtb-054d3e33933d87a01"
+        },
+        {
+            "severity": "HIGH",
+            "issue": "Public subnet automatically assigns public IPv4 addresses",
+            "resource": "CloudSecurity-Public-Subnet",
+            "resource_id": "subnet-01a60149257ae0ac9",
+            "recommendation": "Disable automatic public IPv4 assignment if workloads in this subnet do not require it. Review each workload's exposure.",
+            "route_table_id": "rtb-054d3e33933d87a01"
+        },
+        {
+            "severity": "MEDIUM",
+            "issue": "Internet Gateway attached to VPC",
+            "resource": "Internet Gateway",
+            "resource_id": "igw-01a31ffbc4535a09d",
+            "recommendation": "Confirm that internet connectivity is required. Review route tables, public subnets, Security Groups, and Network ACLs together."
+        }
+    ],
+    "tests": {
+        "security_group": {
+            "passed": 4,
+            "total": 4
+        },
+        "network_acl": {
+            "passed": 3,
+            "total": 3
+        }
+    }
+}

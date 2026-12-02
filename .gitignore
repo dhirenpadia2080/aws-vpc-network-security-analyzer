@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+project4-env/
+
+# Environment variables and credentials
+.env
+.env.*
+.aws/
+credentials
+config
+
+# Editor files
+.vscode/
+.idea/

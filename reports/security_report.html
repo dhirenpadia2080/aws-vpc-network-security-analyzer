@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS VPC Security Assessment Report</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    margin: 30px;
+}
+h1, h2 { color: #183153; }
+.header {
+    background: #183153;
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+.summary-card {
+    background: white;
+    padding: 18px;
+    min-width: 130px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #00000015;
+}
+.summary-card p {
+    font-size: 28px;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background: #183153;
+    color: white;
+}
+tr:nth-child(even) { background: #f1f4f8; }
+.footer {
+    margin-top: 30px;
+    color: #666;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>AWS VPC Security Assessment</h1>
+    <p>Automated Cloud Network Security Analysis</p>
+    <p>VPC: CloudSecurity-Lab-VPC</p>
+    <p>Region: ap-south-1</p>
+    <p>Generated: 2026-12-02T11:58:47.145053+00:00</p>
+</div>
+
+<h2>Risk Summary</h2>
+<div class="summary">
+        <div class="summary-card">
+            <h3>CRITICAL</h3>
+            <p>0</p>
+        </div>
+        
+        <div class="summary-card">
+            <h3>HIGH</h3>
+            <p>2</p>
+        </div>
+        
+        <div class="summary-card">
+            <h3>MEDIUM</h3>
+            <p>9</p>
+        </div>
+        
+        <div class="summary-card">
+            <h3>LOW</h3>
+            <p>0</p>
+        </div>
+        </div>
+
+<h2>Resource Inventory</h2>
+<table>
+<tr><th>Resource Type</th><th>Count</th></tr>
+<tr><td>Subnets</td><td>2</td></tr>
+<tr><td>Route Tables</td><td>3</td></tr>
+<tr><td>Security Groups</td><td>3</td></tr>
+<tr><td>Network ACLs</td><td>3</td></tr>
+<tr><td>Internet Gateways</td><td>1</td></tr>
+</table>
+
+<h2>Subnet Classification</h2>
+<table>
+<tr>
+    <th>Subnet</th>
+    <th>Subnet ID</th>
+    <th>CIDR</th>
+    <th>Route Table</th>
+    <th>Classification</th>
+    <th>Auto Public IPv4</th>
+</tr>
+
+<tr>
+    <td>CloudSecurity-Private-Subnet</td>
+    <td>subnet-07598b985d7e4c746</td>
+    <td>10.0.2.0/24</td>
+    <td>rtb-0c75d29ec3e3cf476</td>
+    <td>PRIVATE</td>
+    <td>False</td>
+</tr>
+
+<tr>
+    <td>CloudSecurity-Public-Subnet</td>
+    <td>subnet-01a60149257ae0ac9</td>
+    <td>10.0.1.0/24</td>
+    <td>rtb-054d3e33933d87a01</td>
+    <td>PUBLIC</td>
+    <td>True</td>
+</tr>
+
+</table>
+
+<h2>Security Findings</h2>
+<table>
+<tr>
+    <th>#</th>
+    <th>Severity</th>
+    <th>Issue</th>
+    <th>Resource</th>
+    <th>Resource ID</th>
+    <th>Recommendation</th>
+</tr>
+
+        <tr>
+            <td>1</td>
+            <td>MEDIUM</td>
+            <td>Public web service access</td>
+            <td>CloudSecurity-Public-SG</td>
+            <td>sg-030eb16c10e036340</td>
+            <td>Confirm the web service is intended to be public. Use HTTPS, application protections, and monitoring.</td>
+        </tr>
+        
+        <tr>
+            <td>2</td>
+            <td>MEDIUM</td>
+            <td>Public web service access</td>
+            <td>CloudSecurity-Public-SG</td>
+            <td>sg-030eb16c10e036340</td>
+            <td>Confirm the web service is intended to be public. Use application protections and monitoring.</td>
+        </tr>
+        
+        <tr>
+            <td>3</td>
+            <td>MEDIUM</td>
+            <td>Public outbound web traffic allowed</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Confirm public web access is required and review the associated application and firewall controls.</td>
+        </tr>
+        
+        <tr>
+            <td>4</td>
+            <td>MEDIUM</td>
+            <td>Public outbound web traffic allowed</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Confirm public web access is required and review the associated application and firewall controls.</td>
+        </tr>
+        
+        <tr>
+            <td>5</td>
+            <td>MEDIUM</td>
+            <td>Broad public outbound ephemeral TCP range</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Review whether this entire port range is necessary. Restrict it to the traffic required. Network ACLs are stateless, so return traffic must also be considered.</td>
+        </tr>
+        
+        <tr>
+            <td>6</td>
+            <td>MEDIUM</td>
+            <td>Public inbound web traffic allowed</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Confirm public web access is required and review the associated application and firewall controls.</td>
+        </tr>
+        
+        <tr>
+            <td>7</td>
+            <td>MEDIUM</td>
+            <td>Public inbound web traffic allowed</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Confirm public web access is required and review the associated application and firewall controls.</td>
+        </tr>
+        
+        <tr>
+            <td>8</td>
+            <td>HIGH</td>
+            <td>Broad public inbound ephemeral TCP range</td>
+            <td>CloudSecurity-Public-NACL</td>
+            <td>acl-00c4f7f824e0fe750</td>
+            <td>Review whether this entire port range is necessary. Restrict it to the traffic required. Network ACLs are stateless, so return traffic must also be considered.</td>
+        </tr>
+        
+        <tr>
+            <td>9</td>
+            <td>MEDIUM</td>
+            <td>Subnet has an active default route to an Internet Gateway</td>
+            <td>CloudSecurity-Public-Subnet</td>
+            <td>subnet-01a60149257ae0ac9</td>
+            <td>Confirm this subnet is intended to be public. Review attached Security Groups, Network ACLs, and public IP assignment.</td>
+        </tr>
+        
+        <tr>
+            <td>10</td>
+            <td>HIGH</td>
+            <td>Public subnet automatically assigns public IPv4 addresses</td>
+            <td>CloudSecurity-Public-Subnet</td>
+            <td>subnet-01a60149257ae0ac9</td>
+            <td>Disable automatic public IPv4 assignment if workloads in this subnet do not require it. Review each workload&#x27;s exposure.</td>
+        </tr>
+        
+        <tr>
+            <td>11</td>
+            <td>MEDIUM</td>
+            <td>Internet Gateway attached to VPC</td>
+            <td>Internet Gateway</td>
+            <td>igw-01a31ffbc4535a09d</td>
+            <td>Confirm that internet connectivity is required. Review route tables, public subnets, Security Groups, and Network ACLs together.</td>
+        </tr>
+        
+</table>
+
+<div class="footer">
+    <p>Generated by AWS VPC Network Security & Exposure Analyzer.</p>
+    <p>This report evaluates AWS network configuration. Findings do not
+    independently prove that a workload is exploitable or reachable.</p>
+</div>
+
+</body>
+</html>
